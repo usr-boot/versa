@@ -41,14 +41,15 @@ jmp $
     mov ah, 0x0e
     lodsb
     test al, al
+    jz  .end_print
     int 0x10
-    jnz .print
+    jmp .print
+.end_print:
+        ret
 
-    ret
-       
-.info_msg db " Versa-1 | Reading disk", 0x0
-.ERR      db "ERROR", 0x0
-.OK       db "OK", 0x0
+.info_msg db "Reading disk...", 0x0
+.ERR      db " ERROR", 0x0
+.OK       db " OK", 0x0
      
 times 510 - ($ - $$) db 0x0
 dw 0xaa55
